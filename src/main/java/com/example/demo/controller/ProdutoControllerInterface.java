@@ -3,14 +3,13 @@ package com.example.demo.controller;
 import com.example.demo.dto.InserirAtualizarProdutoDTO;
 import com.example.demo.model.Produto;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.*;
 
 import java.sql.SQLException;
 import java.util.List;
 
 public interface ProdutoControllerInterface {
+    @PostMapping
     ResponseEntity<Produto> inserirProduto(@RequestBody InserirAtualizarProdutoDTO produtoDTO) throws SQLException;
 
     ResponseEntity<Produto> buscarProdutoPorId(@PathVariable Long id) throws SQLException;

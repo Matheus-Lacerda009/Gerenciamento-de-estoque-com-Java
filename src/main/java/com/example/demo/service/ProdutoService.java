@@ -3,6 +3,7 @@ package com.example.demo.service;
 
 import com.example.demo.dto.InserirAtualizarProdutoDTO;
 import com.example.demo.exception.*;
+import com.example.demo.repository.ProdutoRepository;
 import com.example.demo.repository.ProdutoRepositoryInterface;
 import com.example.demo.model.Produto;
 import lombok.AllArgsConstructor;
@@ -12,9 +13,8 @@ import java.sql.SQLException;
 import java.util.List;
 
 @Service
-@AllArgsConstructor
 public class ProdutoService implements ProdutoServiceInterface {
-    private final ProdutoRepositoryInterface produtoRepository;
+    private final ProdutoRepositoryInterface produtoRepository = new ProdutoRepository();
 
     private void validarDTO(InserirAtualizarProdutoDTO produtoDTO){
         if(produtoDTO.getNome().isBlank()){
