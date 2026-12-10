@@ -5,7 +5,7 @@ import com.example.demo.exception.ErroAtualizacaoException;
 import com.example.demo.exception.ErroInsercaoException;
 import com.example.demo.exception.NenhumResultadoEncontradoException;
 import com.example.demo.exception.ProdutoNaoEncontradoException;
-import com.example.demo.interfaces.ProdutoServiceInterface;
+import com.example.demo.service.ProdutoServiceInterface;
 import com.example.demo.model.Produto;
 
 import java.sql.SQLException;

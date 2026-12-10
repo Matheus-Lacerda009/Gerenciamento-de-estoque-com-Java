@@ -3,8 +3,7 @@ package com.example.demo.service;
 
 import com.example.demo.dto.InserirAtualizarProdutoDTO;
 import com.example.demo.exception.*;
-import com.example.demo.interfaces.ProdutoRepositoryInterface;
-import com.example.demo.interfaces.ProdutoServiceInterface;
+import com.example.demo.repository.ProdutoRepositoryInterface;
 import com.example.demo.model.Produto;
 
 import java.sql.SQLException;

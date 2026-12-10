@@ -5,7 +5,6 @@ import com.example.demo.exception.ErroAtualizacaoException;
 import com.example.demo.exception.ErroExclusaoException;
 import com.example.demo.exception.ErroInsercaoException;
 import com.example.demo.exception.ProdutoNaoEncontradoException;
-import com.example.demo.interfaces.ProdutoRepositoryInterface;
 import com.example.demo.model.Produto;
 
 import java.sql.*;
