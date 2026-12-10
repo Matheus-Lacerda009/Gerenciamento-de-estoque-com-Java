@@ -6,11 +6,13 @@ import com.example.demo.exception.ErroExclusaoException;
 import com.example.demo.exception.ErroInsercaoException;
 import com.example.demo.exception.ProdutoNaoEncontradoException;
 import com.example.demo.model.Produto;
+import org.springframework.stereotype.Repository;
 
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
+@Repository
 public class ProdutoRepository implements ProdutoRepositoryInterface {
 
     @Override
