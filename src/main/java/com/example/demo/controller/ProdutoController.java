@@ -4,6 +4,7 @@ import com.example.demo.dto.InserirAtualizarProdutoDTO;
 import com.example.demo.model.Produto;
 import com.example.demo.service.ProdutoService;
 import com.example.demo.service.ProdutoServiceInterface;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -14,7 +15,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/produto")
-@CrossOrigin("*")
+@RequiredArgsConstructor
 public class ProdutoController implements ProdutoControllerInterface{
 
     private ProdutoServiceInterface produtoService = new ProdutoService();

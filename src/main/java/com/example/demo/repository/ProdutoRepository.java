@@ -17,7 +17,7 @@ public class ProdutoRepository implements ProdutoRepositoryInterface {
 
     @Override
     public Produto inserirProduto(Produto produto) throws SQLException{
-        final String sql = "insert into com.example.demo.main.java.com.example.demo.Estoque(nome, preco, quantidade) values (?, ?, ?);";
+        final String sql = "insert into Estoque(nome, preco, quantidade) values (?, ?, ?);";
 
         try(
                 Connection conexao = Conexao.conectando();
@@ -45,7 +45,7 @@ public class ProdutoRepository implements ProdutoRepositoryInterface {
 
     @Override
     public Produto buscarProdutoPorId(Long id) throws SQLException{
-        final String sql = "select * from com.example.demo.main.java.com.example.demo.Estoque where id = ? and ativo = true;";
+        final String sql = "select * from Estoque where id = ? and ativo = true;";
 
         try(
             Connection conexao = Conexao.conectando();
@@ -76,7 +76,7 @@ public class ProdutoRepository implements ProdutoRepositoryInterface {
 
     @Override
     public Produto buscarProdutoPorNome(String nome) throws SQLException{
-        final String sql = "select * from com.example.demo.main.java.com.example.demo.Estoque where nome like ? and ativo = true;";
+        final String sql = "select * from Estoque where nome like ? and ativo = true;";
 
         try(
             Connection conexao = Conexao.conectando();
@@ -108,7 +108,7 @@ public class ProdutoRepository implements ProdutoRepositoryInterface {
 
     @Override
     public List<Produto> listarProduto() throws SQLException{
-        final String sql = "select * from com.example.demo.main.java.com.example.demo.Estoque where ativo = true;";
+        final String sql = "select * from Estoque where ativo = true;";
 
         try(
             Connection conexao = Conexao.conectando();
@@ -141,7 +141,7 @@ public class ProdutoRepository implements ProdutoRepositoryInterface {
 
     @Override
     public Produto atualizarProduto(Produto produto, Long id) throws SQLException{
-        final String sql = "update com.example.demo.main.java.com.example.demo.Estoque set nome = ?, preco = ?, quantidade = ? where id = ? and ativo = true;";
+        final String sql = "update Estoque set nome = ?, preco = ?, quantidade = ? where id = ? and ativo = true;";
 
         try(
             Connection conexao = Conexao.conectando();
@@ -165,7 +165,7 @@ public class ProdutoRepository implements ProdutoRepositoryInterface {
 
     @Override
     public void deletarProduto(Long id) throws SQLException{
-        final String sql = "update com.example.demo.main.java.com.example.demo.Estoque set ativo = false where id = ? and ativo = true;";
+        final String sql = "update Estoque set ativo = false where id = ? and ativo = true;";
 
         try(
             Connection conexao = Conexao.conectando();
@@ -184,7 +184,7 @@ public class ProdutoRepository implements ProdutoRepositoryInterface {
 
     @Override
     public void venderProduto(Long id, int quantidade) throws SQLException{
-        final String sql = "update com.example.demo.main.java.com.example.demo.Estoque set quantidade = quantidade - ? where id = ? and ativo = true and quantidade >= ?;";
+        final String sql = "update Estoque set quantidade = quantidade - ? where id = ? and ativo = true and quantidade >= ?;";
 
         try(
             Connection conexao = Conexao.conectando();
@@ -204,7 +204,7 @@ public class ProdutoRepository implements ProdutoRepositoryInterface {
 
     @Override
     public void adicionarProdutoEstoque(Long id, int quantidade) throws SQLException{
-        final String sql = "update com.example.demo.main.java.com.example.demo.Estoque set quantidade = quantidade + ? where id = ? and ativo = true;";
+        final String sql = "update Estoque set quantidade = quantidade + ? where id = ? and ativo = true;";
 
         try(
             Connection conexao = Conexao.conectando();
