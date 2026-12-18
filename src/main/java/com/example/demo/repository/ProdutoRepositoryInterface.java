@@ -10,7 +10,7 @@ public interface ProdutoRepositoryInterface {
 
     Produto buscarProdutoPorId(Long id) throws SQLException;
 
-    Produto buscarProdutoPorNome(String nome) throws SQLException;
+    List<Produto> buscarProdutoPorNome(String nome) throws SQLException;
 
     List<Produto> listarProduto() throws SQLException;
 

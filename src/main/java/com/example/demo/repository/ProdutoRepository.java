@@ -75,36 +75,43 @@ public class ProdutoRepository implements ProdutoRepositoryInterface {
     }
 
     @Override
-    public Produto buscarProdutoPorNome(String nome) throws SQLException{
+    public List<Produto> buscarProdutoPorNome(String nome) throws SQLException{
         final String sql = "select * from Estoque where nome like ? and ativo = true;";
 
         try(
             Connection conexao = Conexao.conectando();
             PreparedStatement declaracaoPreparada = conexao.prepareStatement(sql)
-        ){
+        ) {
 
             declaracaoPreparada.setString(1, "%" + nome + "%");
+
+            List<Produto> produtosEstoque = new ArrayList<>();
+
             ResultSet resultadoBusca = declaracaoPreparada.executeQuery();
 
-            if(resultadoBusca.next()) {
+            while (resultadoBusca.next()) {
                 final Long idResultado = resultadoBusca.getLong("id");
                 final String nomeResultado = resultadoBusca.getString("nome");
                 final double precoResultado = resultadoBusca.getDouble("preco");
                 final int quantidadeResultado = resultadoBusca.getInt("quantidade");
 
-                Produto produtoBusca = new Produto(
+                Produto produto = new Produto(
                         idResultado,
                         nomeResultado,
                         precoResultado,
                         quantidadeResultado
                 );
 
-                return produtoBusca;
-            } else {
-                throw new ProdutoNaoEncontradoException("Não foi possível encontrar um produto com esse nome!");
+                produtosEstoque.add(produto);
             }
+
+            return produtosEstoque;
+
         }
+
+        throw new ProdutoNaoEncontradoException("Não foi possível encontrar um produto com esse nome!");
     }
+
 
     @Override
     public List<Produto> listarProduto() throws SQLException{
