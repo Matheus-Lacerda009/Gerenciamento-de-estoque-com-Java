@@ -30,6 +30,10 @@ public class ProdutoService implements ProdutoServiceInterface {
     public Produto inserirProduto(InserirAtualizarProdutoDTO produtoDTO) throws SQLException {
         validarDTO(produtoDTO);
 
+        if(buscarProdutoPorNome(produtoDTO.getNome()) != null){
+            throw new ErroInsercaoException("Esse nome já existe!");
+        }
+
         Produto produtoInserido = produtoDTO.paraModel();
         Produto respostaBanco = produtoRepository.inserirProduto(produtoInserido);
 
@@ -67,6 +71,10 @@ public class ProdutoService implements ProdutoServiceInterface {
 
         //Valida a existência do produto. Lança uma exceção caso não encontre
         produtoRepository.buscarProdutoPorId(id);
+
+        if(buscarProdutoPorNome(produtoDTO.getNome()) != null && !produtoDTO.getNome().equals(buscarProdutoPorId(id).getNome())){
+            throw new ErroAtualizacaoException("Esse nome já existe!");
+        }
 
         Produto produtoInserido = produtoDTO.paraModel();
         Produto respostaBanco = produtoRepository.atualizarProduto(produtoInserido, id);
